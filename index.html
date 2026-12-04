@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Shaynee 🦧💛</title>
+  <!-- Google Fonts for the cursive script title and serif drawer numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wood-white: #f9f7f3;
+      --wood-edge: #e2dcd2;
+      --wood-shadow: #cfc7ba;
+      --wood-handle: #6e472b;
+      --warm-glow: #ffcf70;
+      --warm-glow-bright: #fff1c2;
+      --bg-night-top: #141b29;
+      --bg-night-bottom: #261d1a;
+      --ink-dark: #2c2520;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #3a2c22 0%, var(--bg-night-top) 65%, #0d111a 100%);
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 16px 80px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top String of Twinkling Christmas Lights */
+    .lights-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55px;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      border-top: 3px solid #1d2b1f;
+    }
+
+    .bulb {
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 6px;
+      position: relative;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 3px;
+      width: 8px;
+      height: 6px;
+      background: #233325;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff595e; box-shadow: 0 4px 18px #ff595e; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffca3a; box-shadow: 0 4px 18px #ffca3a; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #8ac926; box-shadow: 0 4px 18px #8ac926; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 4px 18px #4cc9f0; animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Ambient Bokeh Fairy Lights in Background */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 12% 30%, rgba(255, 207, 112, 0.25) 0, transparent 45px),
+        radial-gradient(circle at 88% 22%, rgba(255, 207, 112, 0.28) 0, transparent 55px),
+        radial-gradient(circle at 8% 75%, rgba(255, 207, 112, 0.3) 0, transparent 40px),
+        radial-gradient(circle at 92% 72%, rgba(255, 207, 112, 0.25) 0, transparent 50px),
+        radial-gradient(circle at 20% 55%, rgba(255, 225, 160, 0.18) 0, transparent 35px),
+        radial-gradient(circle at 82% 48%, rgba(255, 225, 160, 0.2) 0, transparent 40px);
+    }
+
+    /* Main Wrapper */
+    .scene-container {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 720px;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Wooden House Advent Calendar Structure */
+    .advent-house {
+      width: 100%;
+      position: relative;
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Triangular Roof Gable with Warm Backlit Cutout */
+    .roof-wrapper {
+      width: 100%;
+      position: relative;
+      line-height: 0;
+    }
+
+    .roof-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Main Rectangular House Body */
+    .house-body {
+      background: linear-gradient(180deg, var(--wood-white) 0%, #f1ede6 100%);
+      border-left: 10px solid var(--wood-edge);
+      border-right: 10px solid var(--wood-edge);
+      border-bottom: 14px solid var(--wood-shadow);
+      border-radius: 0 0 12px 12px;
+      padding: 12px 22px 26px;
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Laser-cut mortise slots on the sides */
+    .house-body::before,
+    .house-body::after {
+      content: '';
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      width: 5px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--wood-handle) 0px,
+        var(--wood-handle) 14px,
+        transparent 14px,
+        transparent 75px
+      );
+      opacity: 0.75;
+    }
+    .house-body::before { left: -8px; }
+    .house-body::after { right: -8px; }
+
+    /* Main Cursive Title */
+    .calendar-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+      text-align: center;
+      color: var(--ink-dark);
+      margin: 2px 0 16px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 0 #ffffff;
+      line-height: 1.15;
+    }
+
+    /* 25 Wooden Drawers Grid */
+    .drawers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .drawers-grid {
+        gap: 8px;
+      }
+      .house-body {
+        padding: 10px 12px 20px;
+      }
+    }
+
+    /* Individual Wooden Drawer Box */
+    .drawer {
+      aspect-ratio: 1 / 1.04;
+      background: linear-gradient(145deg, #ffffff 0%, #f3efe8 100%);
+      border: 1.5px solid #dfd8cc;
+      border-bottom: 4px solid #cfc6b8;
+      border-radius: 5px;
+      box-shadow:
+        0 4px 8px rgba(44, 37, 32, 0.14),
+        inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+      user-select: none;
+    }
+
+    .drawer:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 7px 14px rgba(44, 37, 32, 0.22),
+        inset 0 1px 0 #ffffff;
+    }
+
+    .drawer:active {
+      transform: translateY(1px);
+    }
+
+    /* Drawer Number */
+    .drawer-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 3.4vw, 1.95rem);
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    /* Wooden Slot Handle at Bottom of Each Drawer */
+    .drawer-handle {
+      position: absolute;
+      bottom: 6px;
+      width: 34%;
+      height: 5px;
+      background: var(--wood-handle);
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Highlight for Today's Available Box */
+    .drawer.unlocked-today {
+      background: linear-gradient(145deg, #fffdf5 0%, #ffefc2 100%);
+      border-color: #e6b85c;
+      box-shadow:
+        0 0 16px rgba(255, 207, 112, 0.75),
+        0 5px 10px rgba(44, 37, 32, 0.18);
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 207, 112, 0.65), 0 4px 8px rgba(0,0,0,0.15); }
+      50% { box-shadow: 0 0 22px rgba(255, 207, 112, 1), 0 6px 12px rgba(0,0,0,0.2); }
+    }
+
+    /* Subtle lock indicator for future/other dates */
+    .drawer.locked {
+      opacity: 0.92;
+    }
+
+    /* Shake animation when clicking a box whose date doesn't match */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px) rotate(-1.5deg); }
+      40% { transform: translateX(5px) rotate(1.5deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .drawer.shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Decorative Bottom Scene: snoopy.png Slots & Snowy Ground */
+    .snow-ground {
+      width: 108%;
+      margin-top: -8px;
+      background: radial-gradient(ellipse at top, #ffffff 0%, #e9eef5 80%);
+      border-radius: 50% 50% 16px 16px / 28px 28px 16px 16px;
+      padding: 14px 20px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .character-slot {
+      width: 75px;
+      height: 75px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+    }
+
+    .character-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .character-slot.flip img {
+      transform: scaleX(-1);
+    }
+
+    @media (max-width: 520px) {
+      .character-slot {
+        width: 60px;
+        height: 60px;
+      }
+      .snow-ground {
+        padding: 12px 12px 16px;
+      }
+    }
+
+    .date-banner {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #5c4f45;
+      font-weight: 600;
+    }
+
+    /* Toast Notification for Locked Boxes */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #2c2520;
+      color: #fff8eb;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #ffcf70;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal Popup When Opening Today's Box */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 17, 26, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f5efe4 100%);
+      border: 3px solid #e6c37a;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px 24px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 207, 112, 0.35);
+      transform: scale(0.9);
+      transition: transform 0.25s ease;
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-day-badge {
+      display: inline-block;
+      background: #6e472b;
+      color: #fff8eb;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      padding: 4px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-message {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--ink-dark);
+      margin-bottom: 22px;
+    }
+
+    .modal-message img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 14px auto 0;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close-btn {
+      background: #6e472b;
+      color: #ffffff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: #52331d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Snow -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Warm Fairy Light Bokeh -->
+  <div class="bokeh-layer"></div>
+
+  <!-- Top String of Christmas Lights -->
+  <div class="lights-wire" id="lights-wire"></div>
+
+  <div class="scene-container">
+    <div class="advent-house">
+
+      <!-- Wooden Roof Gable with Warm Glowing Silhouette Scene -->
+      <div class="roof-wrapper">
+        <svg class="roof-svg" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="gableGlow" cx="50%" cy="65%" r="55%">
+              <stop offset="0%" stop-color="#fff4c4" />
+              <stop offset="55%" stop-color="#ffd175" />
+              <stop offset="100%" stop-color="#d4933b" />
+            </radialGradient>
+            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <polygon points="360,28 675,245 45,245" fill="url(#gableGlow)" />
+
+          <g fill="#4a3219" opacity="0.7">
+            <polygon points="260,145 262,151 268,153 262,155 260,161 258,155 252,153 258,151" />
+            <polygon points="460,145 462,151 468,153 462,155 460,161 458,155 452,153 458,151" />
+            <polygon points="215,175 217,179 221,181 217,183 215,187 213,183 209,181 213,179" />
+            <polygon points="505,175 507,179 511,181 507,183 505,187 503,183 499,181 503,179" />
+          </g>
+
+          <!-- Left Pine Trees -->
+          <path d="M140,245 L165,195 L153,195 L172,160 L191,195 L179,195 L204,245 Z" fill="#f9f7f3" />
+          <path d="M195,245 L212,210 L204,210 L218,185 L232,210 L224,210 L241,245 Z" fill="#f9f7f3" />
+
+          <!-- Right Pine Trees -->
+          <path d="M516,245 L541,195 L529,195 L548,160 L567,195 L555,195 L580,245 Z" fill="#f9f7f3" />
+          <path d="M479,245 L496,210 L488,210 L502,185 L516,210 L508,210 L525,245 Z" fill="#f9f7f3" />
+
+          <!-- Center Reindeer Silhouette Pair -->
+          <g fill="#f9f7f3">
+            <ellipse cx="322" cy="216" rx="16" ry="9" />
+            <rect x="310" y="222" width="4" height="23" rx="2" />
+            <rect x="318" y="222" width="4" height="23" rx="2" />
+            <rect x="328" y="222" width="4" height="23" rx="2" />
+            <path d="M333,212 L340,194 L348,194 L346,202 L338,216 Z" />
+            <path d="M341,194 L337,182 M339,187 L334,185 M344,194 L347,182 M345,187 L350,185" stroke="#f9f7f3" stroke-width="2.2" stroke-linecap="round" />
+
+            <ellipse cx="398" cy="216" rx="16" ry="9" />
+            <rect x="386" y="222" width="4" height="23" rx="2" />
+            <rect x="394" y="222" width="4" height="23" rx="2" />
+            <rect x="404" y="222" width="4" height="23" rx="2" />
+            <path d="M387,212 L380,194 L372,194 L374,202 L382,216 Z" />
+            <path d="M379,194 L383,182 M381,187 L386,185 M376,194 L373,182 M375,187 L370,185" stroke="#f9f7f3" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Hanging Dark Star in Center -->
+          <line x1="360" y1="88" x2="360" y2="122" stroke="#4a3219" stroke-width="2.5" />
+          <polygon
+            points="360,115 365,131 382,131 368,141 373,157 360,147 347,157 352,141 338,131 355,131"
+            fill="#3b2613"
+            filter="url(#softGlow)"
+          />
+
+          <!-- White Wooden Roof Rafters & Outer Frame -->
+          <path
+            d="M 10,252 L 335,28 Q 360,10 385,28 L 710,252 L 685,252 L 360,34 L 35,252 Z"
+            fill="#f9f7f3"
+            stroke="#dfd8cc"
+            stroke-width="2"
+          />
+          <line x1="255" y1="95" x2="465" y2="95" stroke="#f9f7f3" stroke-width="10" />
+          <line x1="360" y1="30" x2="360" y2="95" stroke="#f9f7f3" stroke-width="9" />
+          <line x1="360" y1="95" x2="310" y2="62" stroke="#f9f7f3" stroke-width="7" />
+          <line x1="360" y1="95" x2="410" y2="62" stroke="#f9f7f3" stroke-width="7" />
+
+          <rect x="0" y="242" width="720" height="18" fill="#f9f7f3" />
+          <rect x="115" y="172" width="16" height="4" rx="2" transform="rotate(-34 115 172)" fill="#6e472b" />
+          <rect x="235" y="90" width="16" height="4" rx="2" transform="rotate(-34 235 90)" fill="#6e472b" />
+          <rect x="472" y="82" width="16" height="4" rx="2" transform="rotate(34 472 82)" fill="#6e472b" />
+          <rect x="592" y="164" width="16" height="4" rx="2" transform="rotate(34 592 164)" fill="#6e472b" />
+        </svg>
+      </div>
+
+      <!-- Main White Wooden House Body -->
+      <div class="house-body">
+        <h1 class="calendar-title">Merry Christmas Shaynee 🦧💛</h1>
+
+        <!-- 25 Clickable Drawers -->
+        <div class="drawers-grid" id="drawers-grid"></div>
+      </div>
+    </div>
+
+    <!-- Snowy Base with snoopy.png Images -->
+    <div class="snow-ground">
+      <!-- Left snoopy.png -->
+      <div class="character-slot">
+        <img src="snoopy.png" alt="Snoopy" onerror="this.parentElement.textContent='🐶'" />
+      </div>
+
+      <div class="date-banner" id="date-banner">
+        Loading date...
+      </div>
+
+      <!-- Right snoopy.png (Mirrored) -->
+      <div class="character-slot flip">
+        <img src="snoopy.png" alt="Snoopy" onerror="this.parentElement.textContent='🐶'" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message for Locked Boxes -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal Popup When Opening Today's Box -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-day-badge" id="modal-day-badge">December 1</div>
+      <div class="modal-message" id="modal-message"></div>
+      <button class="modal-close-btn" id="modal-close-btn">Close Drawer</button>
+    </div>
+  </div>
+
+  <script>
+    const CALENDAR_MESSAGES = {
+      1:  "Day 1 Clue: Welcome to our calendar! Today's reminder: go drink a glass of VERY cold water right now.",
+      2:  "Day 2: Write your message or clue for December 2nd here!",
+      3:  "Day 3: Write your message or clue for December 3rd here!",
+      4:  'Welcome to da first official day of the advent calendar! Today is a digital gift in the form of a poem. 21 days till Christmas!<br><img src="Always You.png" alt="Always You Poem">',
+      5:  'Happy day 5! I have created a beautiful masterpiece of a game for you called SHAY-GO! I tried making it look good but as you can tell I am not Van Gogh. Enjoy!<br><img src="SHAY-GO!.jpg" alt="SHAY-GO! Bingo">',
+      6:  "Day 6: Write your message or clue for December 6th here!",
+      7:  "Day 7: Write your message or clue for December 7th here!",
+      8:  "Day 8: Write your message or clue for December 8th here!",
+      9:  "Day 9: Write your message or clue for December 9th here!",
+      10: "Day 10: Write your message or clue for December 10th here!",
+      11: "Day 11: Write your message or clue for December 11th here!",
+      12: "Day 12: Write your message or clue for December 12th here!",
+      13: "Day 13: Write your message or clue for December 13th here!",
+      14: "Day 14: Write your message or clue for December 14th here!",
+      15: "Day 15: Write your message or clue for December 15th here!",
+      16: "Day 16: Write your message or clue for December 16th here!",
+      17: "Day 17: Write your message or clue for December 17th here!",
+      18: "Day 18: Write your message or clue for December 18th here!",
+      19: "Day 19: Write your message or clue for December 19th here!",
+      20: "Day 20: Write your message or clue for December 20th here!",
+      21: "Day 21: Write your message or clue for December 21st here!",
+      22: "Day 22: Write your message or clue for December 22nd here!",
+      23: "Day 23: Write your message or clue for December 23rd here!",
+      24: "Day 24: Write your Christmas Eve message or clue here!",
+      25: "Day 25: Merry Christmas Shaynee!! Write your final surprise message here!"
+    };
+
+    const gridEl = document.getElementById('drawers-grid');
+    const dateBannerEl = document.getElementById('date-banner');
+    const toastEl = document.getElementById('toast');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalDayBadge = document.getElementById('modal-day-badge');
+    const modalMessage = document.getElementById('modal-message');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    let toastTimer = null;
+
+    function getActiveDecemberDay() {
+      const now = new Date();
+      if (now.getMonth() === 11) return now.getDate();
+      return -1;
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function openDrawerModal(day) {
+      modalDayBadge.textContent = `December ${day}`;
+      modalMessage.innerHTML = CALENDAR_MESSAGES[day] || `Surprise for December ${day}!`;
+      modalBackdrop.classList.add('open');
+    }
+
+    modalCloseBtn.addEventListener('click', () => modalBackdrop.classList.remove('open'));
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+    });
+
+    function renderCalendar() {
+      const activeDay = getActiveDecemberDay();
+      gridEl.innerHTML = '';
+
+      if (activeDay >= 1 && activeDay <= 25) {
+        dateBannerEl.textContent = `Today is December ${activeDay} — Box #${activeDay} is ready to open!`;
+      } else if (activeDay > 25) {
+        dateBannerEl.textContent = `December ${activeDay} — The countdown has ended!`;
+      } else {
+        dateBannerEl.textContent = `Boxes unlock one by one on their exact date in December!`;
+      }
+
+      for (let day = 1; day <= 25; day++) {
+        const drawer = document.createElement('button');
+        drawer.type = 'button';
+        drawer.className = 'drawer';
+        const isExactMatch = (activeDay === day);
+
+        if (isExactMatch) drawer.classList.add('unlocked-today');
+        else drawer.classList.add('locked');
+
+        drawer.innerHTML = `
+          <span class="drawer-number">${day}</span>
+          <span class="drawer-handle"></span>
+        `;
+
+        drawer.addEventListener('click', () => {
+          if (activeDay === day) {
+            openDrawerModal(day);
+          } else {
+            drawer.classList.remove('shake');
+            void drawer.offsetWidth;
+            drawer.classList.add('shake');
+            showToast(`No peeking! Box #${day} only opens on December ${day}.`);
+          }
+        });
+
+        gridEl.appendChild(drawer);
+      }
+    }
+
+    function buildChristmasLights() {
+      const wire = document.getElementById('lights-wire');
+      const count = Math.floor(window.innerWidth / 48);
+      wire.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        wire.appendChild(bulb);
+      }
+    }
+
+    function startSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        buildChristmasLights();
+      });
+
+      const flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1,
+        speedY: Math.random() * 1.1 + 0.4,
+        speedX: Math.random() * 0.6 - 0.3
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.speedY;
+          f.x += f.speedX;
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+        }
+        ctx.fill();
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    buildChristmasLights();
+    startSnowfall();
+    renderCalendar();
+  </script>
+</body>
+</html>
