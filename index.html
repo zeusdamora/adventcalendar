@@ -437,7 +437,7 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
-    .wordle-links-list {
+    .external-links-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -445,21 +445,20 @@
       white-space: normal;
     }
 
-    .wordle-link-btn {
+    .external-link-btn {
       display: block;
       background: #efe6d5;
       border: 1.5px solid #d4b886;
       color: #4a2e19;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 8px 12px;
+      font-size: 0.92rem;
+      padding: 10px 14px;
       border-radius: 10px;
-      word-break: break-all;
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
-    .wordle-link-btn:hover {
+    .external-link-btn:hover {
       background: #ffefc2;
       transform: translateY(-1px);
     }
@@ -479,199 +478,6 @@
 
     .modal-close-btn:hover {
       background: #52331d;
-    }
-
-    /* ===================================================================== */
-    /* DAY 7: SHAY-DLE CHAINED WORDLE STYLES                                 */
-    /* ===================================================================== */
-    .shaydle-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      white-space: normal;
-    }
-
-    .shaydle-intro {
-      font-size: 0.95rem;
-      color: #4a3c31;
-      margin-bottom: 2px;
-    }
-
-    .sentence-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      background: #efe7d8;
-      border: 1.5px solid #d9ccb4;
-      border-radius: 12px;
-      padding: 9px 10px;
-      width: 100%;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .word-slot {
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1.5px dashed #bba98c;
-      color: #8f7e68;
-      letter-spacing: 1px;
-      transition: all 0.25s ease;
-    }
-
-    .word-slot.active {
-      border-style: solid;
-      border-color: #d4933b;
-      background: #fff9e6;
-      color: #6e472b;
-      box-shadow: 0 0 8px rgba(212, 147, 59, 0.35);
-    }
-
-    .word-slot.solved {
-      border-style: solid;
-      border-color: #538d4e;
-      background: #6aaa64;
-      color: #ffffff;
-    }
-
-    .connector-word {
-      color: #6e472b;
-      font-style: italic;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      padding: 0 1px;
-    }
-
-    .shaydle-status {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #6e472b;
-      min-height: 20px;
-    }
-
-    .wordle-board {
-      display: grid;
-      grid-template-rows: repeat(6, 1fr);
-      gap: 5px;
-      margin: 2px 0;
-    }
-
-    .wordle-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-
-    .wordle-tile {
-      width: 42px;
-      height: 42px;
-      border: 2px solid #cfc4b0;
-      border-radius: 6px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #2c2520;
-      text-transform: uppercase;
-      transition: transform 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .wordle-tile.filled {
-      border-color: #8f7e68;
-      transform: scale(1.04);
-    }
-
-    .wordle-tile.correct {
-      background: #6aaa64;
-      border-color: #6aaa64;
-      color: #ffffff;
-    }
-
-    .wordle-tile.present {
-      background: #c9b458;
-      border-color: #c9b458;
-      color: #ffffff;
-    }
-
-    .wordle-tile.absent {
-      background: #787c7e;
-      border-color: #787c7e;
-      color: #ffffff;
-    }
-
-    .wordle-keyboard {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      width: 100%;
-      margin-top: 4px;
-    }
-
-    .kb-row {
-      display: flex;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .kb-key {
-      flex: 1;
-      max-width: 36px;
-      height: 40px;
-      border: none;
-      border-radius: 5px;
-      background: #dfd7c8;
-      color: #2c2520;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: background 0.2s ease, transform 0.1s ease;
-    }
-
-    .kb-key:active {
-      transform: scale(0.94);
-    }
-
-    .kb-key.wide {
-      max-width: 56px;
-      font-size: 0.72rem;
-    }
-
-    .kb-key.correct { background: #6aaa64; color: #fff; }
-    .kb-key.present { background: #c9b458; color: #fff; }
-    .kb-key.absent  { background: #787c7e; color: #fff; }
-
-    .shaydle-complete-card {
-      background: linear-gradient(145deg, #fffdf5 0%, #ffefc2 100%);
-      border: 2px solid #e6b85c;
-      border-radius: 14px;
-      padding: 16px 14px;
-      margin-top: 6px;
-      animation: popIn 0.35s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .final-sentence-reveal {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: #6e472b;
-      margin: 6px 0 8px;
     }
   </style>
 </head>
@@ -816,8 +622,8 @@
       4:  'Welcome to da first official day of the advent calendar! Today is a digital gift in the form of a poem. 21 days till Christmas!<br><img src="Always You.png" alt="Always You Poem">',
       5:  'Happy day 5! I have created a beautiful masterpiece of a game for you called SHAY-GO! I tried making it look good but as you can tell I am not Van Gogh. Enjoy!<br><img src="shaygo.png" alt="SHAY-GO! Bingo">',
       6:  'For day 6 I made you a crossword puzzle! Get some hot tea, sit down in a comfy place and take 5 minutes to solve it!<br><img src="shaynee-day-6.pdf" alt="Shaynee Crossword">',
-      7:  "SHAYDLE_GAME",
-      8:  'Welcome to day 8! I know you love Wordle, and so I made a special puzzle involving Wordle for you. Fill in the blanks with the words (Not guaranteed to be in order). Have fun!\n_____ (my) _____, _____ (your) _____, _____.\n\n<div class="wordle-links-list"><a class="wordle-link-btn" href="https://mywordle.strivemath.com/?word=wrfup" target="_blank" rel="noopener noreferrer">Wordle 1</a><a class="wordle-link-btn" href="https://mywordle.strivemath.com/?word=uclup" target="_blank" rel="noopener noreferrer">Wordle 2</a><a class="wordle-link-btn" href="https://mywordle.strivemath.com/?word=yiklp" target="_blank" rel="noopener noreferrer">Wordle 3</a><a class="wordle-link-btn" href="https://mywordle.strivemath.com/?word=hcmhc" target="_blank" rel="noopener noreferrer">Wordle 4</a></div>',
+      7:  "Day 7: Write your message or clue for December 7th here!",
+      8:  'Welcome to day 8! I know you love Wordle, and so I made a special puzzle involving Wordle for you. Fill in the blanks with the words (Not guaranteed to be in order). Have fun:\n_____ (my) _____, _____ (your) _____, _____.\n<div class="external-links-list"><a class="external-link-btn" href="https://mywordle.strivemath.com/?word=wrfup" target="_blank" rel="noopener noreferrer">Wordle 1</a><a class="external-link-btn" href="https://mywordle.strivemath.com/?word=uclup" target="_blank" rel="noopener noreferrer">Wordle 2</a><a class="external-link-btn" href="https://mywordle.strivemath.com/?word=yiklp" target="_blank" rel="noopener noreferrer">Wordle 3</a><a class="external-link-btn" href="https://mywordle.strivemath.com/?word=hcmhc" target="_blank" rel="noopener noreferrer">Wordle 4</a></div>',
       9:  "Day 9: Write your message or clue for December 9th here!",
       10: "Day 10: Write your message or clue for December 10th here!",
       11: "Day 11: Write your message or clue for December 11th here!",
@@ -860,241 +666,9 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
     }
 
-    // =========================================================================
-    // DAY 7: PLAYABLE CHAINED SHAY-DLE ("YOURE my LOVER, ADORE your HEART CUTIE")
-    // =========================================================================
-    const SHAYDLE_WORDS = ["YOURE", "LOVER", "ADORE", "HEART", "CUTIE"];
-    let shaydleState = {
-      wordIdx: 0,
-      solved: [false, false, false, false, false],
-      guesses: [],
-      currentGuess: "",
-      finished: false
-    };
-
-    function renderShaydleGame() {
-      const idx = shaydleState.wordIdx;
-      const target = SHAYDLE_WORDS[idx];
-
-      const slotHtml = (i, suffix = "") => {
-        const cls = shaydleState.solved[i]
-          ? "word-slot solved"
-          : (i === idx && !shaydleState.finished ? "word-slot active" : "word-slot");
-        const label = shaydleState.solved[i] ? SHAYDLE_WORDS[i] + suffix : "_____" + suffix;
-        return `<span class="${cls}">${label}</span>`;
-      };
-
-      const sentenceBanner = `
-        <div class="sentence-bar">
-          ${slotHtml(0)}
-          <span class="connector-word">my</span>
-          ${slotHtml(1, ",")}
-          ${slotHtml(2)}
-          <span class="connector-word">your</span>
-          ${slotHtml(3)}
-          ${slotHtml(4)}
-        </div>
-      `;
-
-      if (shaydleState.finished) {
-        modalMessage.innerHTML = `
-          <div class="shaydle-wrap">
-            <div class="shaydle-intro">Happy Day 7! You solved the secret sentence:</div>
-            ${sentenceBanner}
-            <div class="shaydle-complete-card">
-              <div style="font-size: 1.5rem;">🦧💛🎄</div>
-              <div class="final-sentence-reveal">“You’re my lover, adore your heart cutie”</div>
-              <p style="font-size: 0.95rem; color: #4a3c31;">You cracked all 5 words! Have the best day today Shaynee.</p>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      let boardHtml = '<div class="wordle-board">';
-      for (let r = 0; r < 6; r++) {
-        boardHtml += '<div class="wordle-row">';
-        const pastGuess = shaydleState.guesses[r];
-        const isCurrentRow = (r === shaydleState.guesses.length);
-
-        let evalColors = [];
-        if (pastGuess) {
-          evalColors = evaluateGuess(pastGuess, target);
-        }
-
-        for (let c = 0; c < 5; c++) {
-          let letter = "";
-          let cls = "wordle-tile";
-          if (pastGuess) {
-            letter = pastGuess[c];
-            cls += ` ${evalColors[c]}`;
-          } else if (isCurrentRow && shaydleState.currentGuess[c]) {
-            letter = shaydleState.currentGuess[c];
-            cls += " filled";
-          }
-          boardHtml += `<div class="${cls}">${letter}</div>`;
-        }
-        boardHtml += '</div>';
-      }
-      boardHtml += '</div>';
-
-      const keyColors = {};
-      const priority = { correct: 3, present: 2, absent: 1 };
-      shaydleState.guesses.forEach(g => {
-        const res = evaluateGuess(g, target);
-        for (let i = 0; i < 5; i++) {
-          const ch = g[i];
-          const st = res[i];
-          if (!keyColors[ch] || priority[st] > priority[keyColors[ch]]) {
-            keyColors[ch] = st;
-          }
-        }
-      });
-
-      const rows = [
-        ["Q","W","E","R","T","Y","U","I","O","P"],
-        ["A","S","D","F","G","H","J","K","L"],
-        ["ENTER","Z","X","C","V","B","N","M","⌫"]
-      ];
-
-      let kbHtml = '<div class="wordle-keyboard">';
-      rows.forEach(row => {
-        kbHtml += '<div class="kb-row">';
-        row.forEach(k => {
-          const isWide = (k === "ENTER" || k === "⌫");
-          const colorCls = keyColors[k] ? ` ${keyColors[k]}` : "";
-          kbHtml += `<button type="button" class="kb-key${isWide ? ' wide' : ''}${colorCls}" data-key="${k}">${k}</button>`;
-        });
-        kbHtml += '</div>';
-      });
-      kbHtml += '</div>';
-
-      modalMessage.innerHTML = `
-        <div class="shaydle-wrap">
-          <div class="shaydle-intro">Happy Day 7! Solve all 5 words to reveal today's message:</div>
-          ${sentenceBanner}
-          <div class="shaydle-status" id="shaydle-status">Word ${idx + 1} of 5 • Guess the 5-letter word</div>
-          ${boardHtml}
-          ${kbHtml}
-        </div>
-      `;
-
-      modalMessage.querySelectorAll('.kb-key').forEach(btn => {
-        btn.addEventListener('click', () => handleShaydleKey(btn.dataset.key));
-      });
-    }
-
-    function evaluateGuess(guess, target) {
-      const result = Array(5).fill("absent");
-      const targetArr = target.split("");
-      const guessArr = guess.split("");
-
-      for (let i = 0; i < 5; i++) {
-        if (guessArr[i] === targetArr[i]) {
-          result[i] = "correct";
-          targetArr[i] = null;
-          guessArr[i] = null;
-        }
-      }
-      for (let i = 0; i < 5; i++) {
-        if (guessArr[i]) {
-          const foundIdx = targetArr.indexOf(guessArr[i]);
-          if (foundIdx !== -1) {
-            result[i] = "present";
-            targetArr[foundIdx] = null;
-          }
-        }
-      }
-      return result;
-    }
-
-    function handleShaydleKey(key) {
-      if (shaydleState.finished) return;
-      const target = SHAYDLE_WORDS[shaydleState.wordIdx];
-
-      if (key === "⌫" || key === "BACKSPACE") {
-        shaydleState.currentGuess = shaydleState.currentGuess.slice(0, -1);
-        renderShaydleGame();
-        return;
-      }
-
-      if (key === "ENTER") {
-        if (shaydleState.currentGuess.length < 5) {
-          showToast("Type all 5 letters first!");
-          return;
-        }
-
-        const guess = shaydleState.currentGuess;
-        shaydleState.guesses.push(guess);
-        shaydleState.currentGuess = "";
-
-        if (guess === target) {
-          shaydleState.solved[shaydleState.wordIdx] = true;
-          renderShaydleGame();
-          const statusEl = document.getElementById('shaydle-status');
-          if (statusEl) statusEl.textContent = `Nice!! "${target}" unlocked!`;
-
-          setTimeout(() => {
-            if (shaydleState.wordIdx < SHAYDLE_WORDS.length - 1) {
-              shaydleState.wordIdx++;
-              shaydleState.guesses = [];
-              shaydleState.currentGuess = "";
-              renderShaydleGame();
-            } else {
-              shaydleState.finished = true;
-              renderShaydleGame();
-            }
-          }, 950);
-          return;
-        }
-
-        if (shaydleState.guesses.length >= 6) {
-          shaydleState.solved[shaydleState.wordIdx] = true;
-          renderShaydleGame();
-          const statusEl = document.getElementById('shaydle-status');
-          if (statusEl) statusEl.textContent = `Out of tries — the word was "${target}"!`;
-
-          setTimeout(() => {
-            if (shaydleState.wordIdx < SHAYDLE_WORDS.length - 1) {
-              shaydleState.wordIdx++;
-              shaydleState.guesses = [];
-              shaydleState.currentGuess = "";
-              renderShaydleGame();
-            } else {
-              shaydleState.finished = true;
-              renderShaydleGame();
-            }
-          }, 1350);
-          return;
-        }
-
-        renderShaydleGame();
-        return;
-      }
-
-      if (/^[A-Z]$/.test(key) && shaydleState.currentGuess.length < 5) {
-        shaydleState.currentGuess += key;
-        renderShaydleGame();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (!modalBackdrop.classList.contains('open')) return;
-      if (modalDayBadge.textContent !== "December 7") return;
-      const k = e.key.toUpperCase();
-      if (k === "ENTER" || k === "BACKSPACE" || /^[A-Z]$/.test(k)) {
-        e.preventDefault();
-        handleShaydleKey(k);
-      }
-    });
-
     function openDrawerModal(day) {
       modalDayBadge.textContent = `December ${day}`;
-      if (CALENDAR_MESSAGES[day] === "SHAYDLE_GAME") {
-        renderShaydleGame();
-      } else {
-        modalMessage.innerHTML = CALENDAR_MESSAGES[day] || `Surprise for December ${day}!`;
-      }
+      modalMessage.innerHTML = CALENDAR_MESSAGES[day] || `Surprise for December ${day}!`;
       modalBackdrop.classList.add('open');
     }
 
