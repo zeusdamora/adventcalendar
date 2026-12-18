@@ -1335,14 +1335,14 @@
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
     });
 
-    function renderCalendar() {
+function renderCalendar() {
       const activeDay = getActiveDecemberDay();
       gridEl.innerHTML = '';
 
       if (activeDay >= 1 && activeDay <= 25) {
-        dateBannerEl.textContent = `Today is December ${activeDay} — Box #${activeDay} is ready to open!`;
+        dateBannerEl.textContent = `Today is December ${activeDay} — Boxes #1–#${activeDay} are unlocked!`;
       } else if (activeDay > 25) {
-        dateBannerEl.textContent = `December ${activeDay} — The countdown has ended!`;
+        dateBannerEl.textContent = `December ${activeDay} — All 25 boxes are unlocked!`;
       } else {
         dateBannerEl.textContent = `Boxes unlock one by one on their exact date in December!`;
       }
@@ -1351,10 +1351,17 @@
         const drawer = document.createElement('button');
         drawer.type = 'button';
         drawer.className = 'drawer';
-        const isExactMatch = (activeDay === day);
 
-        if (isExactMatch) drawer.classList.add('unlocked-today');
-        else drawer.classList.add('locked');
+        const isToday = (activeDay === day);
+        const isUnlocked = (activeDay >= day && activeDay >= 1);
+
+        if (isToday) {
+          drawer.classList.add('unlocked-today');
+        } else if (isUnlocked) {
+          drawer.classList.add('unlocked-past');
+        } else {
+          drawer.classList.add('locked');
+        }
 
         drawer.innerHTML = `
           <span class="drawer-number">${day}</span>
@@ -1362,7 +1369,7 @@
         `;
 
         drawer.addEventListener('click', () => {
-          if (activeDay === day) {
+          if (isUnlocked) {
             openDrawerModal(day);
           } else {
             drawer.classList.remove('shake');
@@ -1375,7 +1382,7 @@
         gridEl.appendChild(drawer);
       }
     }
-
+    
     function buildChristmasLights() {
       const wire = document.getElementById('lights-wire');
       const count = Math.floor(window.innerWidth / 48);
