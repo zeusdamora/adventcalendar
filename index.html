@@ -55,19 +55,6 @@
       z-index: 2;
     }
 
-    /* Background Snowy Hill + Outline Snowman & Reindeer */
-    .winter-backdrop-svg {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100vw;
-      height: 44vh;
-      min-height: 240px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
     /* Tangled Side Christmas Lights Connecting Calendar to Edges */
     .tangled-lights-svg {
       position: fixed;
@@ -157,7 +144,7 @@
       filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.62));
     }
 
-    /* Triangular Roof Gable with Warm Backlit Cutout */
+    /* Triangular Roof Gable with Countdown */
     .roof-wrapper {
       width: 100%;
       position: relative;
@@ -170,25 +157,105 @@
       display: block;
     }
 
-    /* Main Wooden House Body with Grain Texture */
+    .attic-countdown {
+      position: absolute;
+      left: 50%;
+      bottom: 10%;
+      transform: translateX(-50%);
+      text-align: center;
+      line-height: 1.05;
+      pointer-events: none;
+      width: 62%;
+    }
+
+    .attic-days {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.95rem, 6.2vw, 3.6rem);
+      color: #3d210b;
+      text-shadow: 0 1px 0 rgba(255, 248, 220, 0.75);
+      letter-spacing: 0.5px;
+    }
+
+    .attic-label {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.72rem, 2.1vw, 1.15rem);
+      color: #5c3416;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-top: 2px;
+    }
+
+    /* Main Wooden House Body with Subtle, Transparent Grain */
     .house-body {
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(255, 222, 173, 0.04) 0px,
-          rgba(255, 222, 173, 0.04) 3px,
-          rgba(34, 17, 7, 0.08) 3px,
-          rgba(34, 17, 7, 0.08) 9px
+          rgba(255, 222, 173, 0.015) 0px,
+          rgba(255, 222, 173, 0.015) 4px,
+          rgba(34, 17, 7, 0.03) 4px,
+          rgba(34, 17, 7, 0.03) 12px
         ),
-        linear-gradient(180deg, #9a6336 0%, #7d4d27 52%, #633b1d 100%);
+        linear-gradient(180deg, rgba(154, 99, 54, 0.88) 0%, rgba(125, 77, 39, 0.9) 55%, rgba(99, 59, 29, 0.92) 100%);
       border-left: 10px solid var(--wood-edge);
       border-right: 10px solid var(--wood-edge);
       border-bottom: 14px solid var(--wood-shadow);
       border-radius: 0 0 12px 12px;
-      padding: 14px 22px 26px;
+      padding: 16px 24px 28px;
       position: relative;
-      box-shadow: inset 0 2px 8px rgba(255, 225, 175, 0.25);
+      box-shadow: inset 0 2px 8px rgba(255, 225, 175, 0.2);
     }
+
+    /* Decorative Light Trim Running Along Outer Frame (Never Over Drawers) */
+    .frame-garland {
+      position: absolute;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .frame-garland.top-trim {
+      top: 5px;
+      left: 14px;
+      right: 14px;
+      height: 10px;
+    }
+
+    .frame-garland.bottom-trim {
+      bottom: 7px;
+      left: 14px;
+      right: 14px;
+      height: 10px;
+    }
+
+    .frame-garland.left-trim,
+    .frame-garland.right-trim {
+      top: 54px;
+      bottom: 24px;
+      width: 10px;
+      flex-direction: column;
+    }
+
+    .frame-garland.left-trim { left: 4px; }
+    .frame-garland.right-trim { right: 4px; }
+
+    .trim-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffcf56;
+      box-shadow: 0 0 7px rgba(255, 207, 86, 0.95);
+      opacity: 0.9;
+    }
+
+    .trim-dot:nth-child(3n+1) { background: #ff6b5b; box-shadow: 0 0 7px rgba(255, 107, 91, 0.9); }
+    .trim-dot:nth-child(3n+2) { background: #9ad152; box-shadow: 0 0 7px rgba(154, 209, 82, 0.9); }
 
     /* Laser-cut mortise slots on the sides */
     .house-body::before,
@@ -205,7 +272,7 @@
         transparent 14px,
         transparent 75px
       );
-      opacity: 0.85;
+      opacity: 0.7;
     }
     .house-body::before { left: -8px; }
     .house-body::after { right: -8px; }
@@ -220,6 +287,8 @@
       letter-spacing: 0.5px;
       text-shadow: 0 2px 8px rgba(255, 196, 92, 0.35), 0 2px 0 #381f0e;
       line-height: 1.15;
+      position: relative;
+      z-index: 3;
     }
 
     /* 25 Wooden Drawers Grid */
@@ -227,6 +296,8 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 12px;
+      position: relative;
+      z-index: 3;
     }
 
     @media (max-width: 520px) {
@@ -234,7 +305,7 @@
         gap: 8px;
       }
       .house-body {
-        padding: 10px 12px 20px;
+        padding: 14px 16px 24px;
       }
     }
 
@@ -244,12 +315,12 @@
       background:
         repeating-linear-gradient(
           95deg,
-          rgba(255, 214, 158, 0.03) 0px,
-          rgba(255, 214, 158, 0.03) 4px,
-          rgba(0, 0, 0, 0.12) 4px,
-          rgba(0, 0, 0, 0.12) 10px
+          rgba(255, 214, 158, 0.01) 0px,
+          rgba(255, 214, 158, 0.01) 5px,
+          rgba(0, 0, 0, 0.04) 5px,
+          rgba(0, 0, 0, 0.04) 13px
         ),
-        linear-gradient(145deg, #59351a 0%, #3d2210 100%);
+        linear-gradient(145deg, rgba(89, 53, 26, 0.92) 0%, rgba(61, 34, 16, 0.95) 100%);
       border: 1.5px solid #2e180a;
       border-bottom: 4px solid #221107;
       border-radius: 5px;
@@ -304,12 +375,12 @@
       background:
         repeating-linear-gradient(
           95deg,
-          rgba(255, 214, 158, 0.025) 0px,
-          rgba(255, 214, 158, 0.025) 4px,
-          rgba(0, 0, 0, 0.16) 4px,
-          rgba(0, 0, 0, 0.16) 10px
+          rgba(255, 214, 158, 0.01) 0px,
+          rgba(255, 214, 158, 0.01) 5px,
+          rgba(0, 0, 0, 0.05) 5px,
+          rgba(0, 0, 0, 0.05) 13px
         ),
-        linear-gradient(155deg, #4b2b15 0%, #2f190b 100%);
+        linear-gradient(155deg, rgba(75, 43, 21, 0.94) 0%, rgba(47, 25, 11, 0.96) 100%);
       border-color: #261308;
       opacity: 0.96;
     }
@@ -874,60 +945,19 @@
   <!-- Warm Fairy Light Bokeh -->
   <div class="bokeh-layer"></div>
 
-  <!-- Curved Christmas Lights Connecting Calendar Sides to Screen Edges -->
-  <svg class="tangled-lights-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#3b2615" stroke-width="2.2" opacity="0.85">
-      <!-- Left 3 curved strands -->
-      <path d="M 0 185 Q 165 255 360 220" />
-      <path d="M 0 375 Q 180 475 360 405" />
-      <path d="M 0 585 Q 150 515 360 610" />
-      <!-- Right 3 curved strands -->
-      <path d="M 1440 195 Q 1275 270 1080 225" />
-      <path d="M 1440 390 Q 1255 495 1080 415" />
-      <path d="M 1440 595 Q 1295 520 1080 615" />
-    </g>
+  <!-- Curved Christmas Lights Connecting Calendar Sides to Screen Edges (Mobile-Friendly) -->
+  <svg class="tangled-lights-svg" id="tangled-lights-svg" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g id="tangled-wires" fill="none" stroke="#4a2e19" stroke-width="2" opacity="0.88"></g>
     <g id="tangled-bulbs"></g>
   </svg>
 
-  <!-- Snowy Hill + Outline Snowman & Reindeer -->
-  <svg class="winter-backdrop-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M 0 230 Q 340 120 720 205 T 1440 175 L 1440 420 L 0 420 Z" fill="#efe9df" opacity="0.22" />
-    <path d="M 0 295 Q 420 215 860 280 T 1440 245 L 1440 420 L 0 420 Z" fill="#fffaf0" opacity="0.28" />
-
-    <!-- Outline Snowman (Left) -->
-    <g fill="none" stroke="#fff4dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58">
-      <circle cx="170" cy="308" r="46" />
-      <circle cx="170" cy="238" r="33" />
-      <circle cx="170" cy="186" r="22" />
-      <line x1="145" y1="168" x2="195" y2="168" />
-      <rect x="155" y="138" width="30" height="30" rx="3" />
-      <line x1="138" y1="234" x2="96" y2="205" />
-      <line x1="202" y1="234" x2="244" y2="202" />
-    </g>
-
-    <!-- Outline Reindeer Pair (Right) -->
-    <g fill="none" stroke="#fff4dc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
-      <!-- Reindeer 1 -->
-      <ellipse cx="1225" cy="272" rx="42" ry="20" />
-      <path d="M 1192 286 L 1184 334 M 1208 290 L 1205 336 M 1244 290 L 1248 336 M 1258 285 L 1268 332" />
-      <path d="M 1260 260 L 1286 226 L 1308 228 L 1302 246 L 1274 270" />
-      <path d="M 1288 225 L 1278 192 M 1284 206 L 1268 199 M 1296 225 L 1310 194 M 1302 208 L 1318 202" />
-
-      <!-- Reindeer 2 -->
-      <ellipse cx="1115" cy="296" rx="30" ry="15" />
-      <path d="M 1094 308 L 1089 342 M 1106 310 L 1104 344 M 1130 310 L 1133 344 M 1141 307 L 1148 340" />
-      <path d="M 1140 288 L 1159 262 L 1175 264 L 1171 278 L 1150 296" />
-      <path d="M 1161 262 L 1155 238 M 1168 262 L 1177 240" />
-    </g>
-  </svg>
-
-  <!-- Top String of Christmas Lights -->
+  <!-- Top String of Twinkling Christmas Lights -->
   <div class="lights-wire" id="lights-wire"></div>
 
   <div class="scene-container">
     <div class="advent-house">
 
-      <!-- Wooden Roof Gable with Warm Glowing Silhouette Scene -->
+      <!-- Wooden Roof Gable with Countdown -->
       <div class="roof-wrapper">
         <svg class="roof-svg" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -947,42 +977,10 @@
 
           <polygon points="360,28 675,245 45,245" fill="url(#gableGlow)" />
 
-          <g fill="#4a2c14" opacity="0.72">
-            <polygon points="260,145 262,151 268,153 262,155 260,161 258,155 252,153 258,151" />
-            <polygon points="460,145 462,151 468,153 462,155 460,161 458,155 452,153 458,151" />
-            <polygon points="215,175 217,179 221,181 217,183 215,187 213,183 209,181 213,179" />
-            <polygon points="505,175 507,179 511,181 507,183 505,187 503,183 499,181 503,179" />
-          </g>
-
-          <!-- Left Pine Trees -->
-          <path d="M140,245 L165,195 L153,195 L172,160 L191,195 L179,195 L204,245 Z" fill="#8b5930" />
-          <path d="M195,245 L212,210 L204,210 L218,185 L232,210 L224,210 L241,245 Z" fill="#8b5930" />
-
-          <!-- Right Pine Trees -->
-          <path d="M516,245 L541,195 L529,195 L548,160 L567,195 L555,195 L580,245 Z" fill="#8b5930" />
-          <path d="M479,245 L496,210 L488,210 L502,185 L516,210 L508,210 L525,245 Z" fill="#8b5930" />
-
-          <!-- Center Reindeer Silhouette Pair -->
-          <g fill="#6d411f">
-            <ellipse cx="322" cy="216" rx="16" ry="9" />
-            <rect x="310" y="222" width="4" height="23" rx="2" />
-            <rect x="318" y="222" width="4" height="23" rx="2" />
-            <rect x="328" y="222" width="4" height="23" rx="2" />
-            <path d="M333,212 L340,194 L348,194 L346,202 L338,216 Z" />
-            <path d="M341,194 L337,182 M339,187 L334,185 M344,194 L347,182 M345,187 L350,185" stroke="#6d411f" stroke-width="2.2" stroke-linecap="round" />
-
-            <ellipse cx="398" cy="216" rx="16" ry="9" />
-            <rect x="386" y="222" width="4" height="23" rx="2" />
-            <rect x="394" y="222" width="4" height="23" rx="2" />
-            <rect x="404" y="222" width="4" height="23" rx="2" />
-            <path d="M387,212 L380,194 L372,194 L374,202 L382,216 Z" />
-            <path d="M379,194 L383,182 M381,187 L386,185 M376,194 L373,182 M375,187 L370,185" stroke="#6d411f" stroke-width="2.2" stroke-linecap="round" />
-          </g>
-
-          <!-- Hanging Dark Star in Center -->
-          <line x1="360" y1="88" x2="360" y2="122" stroke="#3b220f" stroke-width="2.5" />
+          <!-- Hanging Dark Star Accent Above Countdown -->
+          <line x1="360" y1="74" x2="360" y2="96" stroke="#3b220f" stroke-width="2.2" />
           <polygon
-            points="360,115 365,131 382,131 368,141 373,157 360,147 347,157 352,141 338,131 355,131"
+            points="360,92 363.5,103 375,103 365.8,109.5 369.3,120.5 360,113.8 350.7,120.5 354.2,109.5 345,103 356.5,103"
             fill="#321b0b"
             filter="url(#softGlow)"
           />
@@ -1005,10 +1003,35 @@
           <rect x="472" y="82" width="16" height="4" rx="2" transform="rotate(34 472 82)" fill="#2b1709" />
           <rect x="592" y="164" width="16" height="4" rx="2" transform="rotate(34 592 164)" fill="#2b1709" />
         </svg>
+
+        <div class="attic-countdown" id="attic-countdown">
+          <span class="attic-days" id="attic-days">2 Days</span>
+          <span class="attic-label">Till Christmas</span>
+        </div>
       </div>
 
       <!-- Main Wooden House Body -->
-      <div class="house-body">
+      <div class="house-body" id="house-body">
+        <!-- Decorative Light Trim Running Along Borders (Never Over Drawers) -->
+        <div class="frame-garland top-trim" aria-hidden="true">
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+          <span class="trim-dot"></span><span class="trim-dot"></span>
+        </div>
+        <div class="frame-garland bottom-trim" aria-hidden="true">
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+          <span class="trim-dot"></span><span class="trim-dot"></span>
+        </div>
+        <div class="frame-garland left-trim" aria-hidden="true">
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+        </div>
+        <div class="frame-garland right-trim" aria-hidden="true">
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
+        </div>
+
         <h1 class="calendar-title">Merry Christmas Shaynee 🦧💛</h1>
 
         <!-- 25 Clickable Drawers -->
@@ -1087,6 +1110,7 @@
     const modalDayBadge = document.getElementById('modal-day-badge');
     const modalMessage = document.getElementById('modal-message');
     const modalCloseBtn = document.getElementById('modal-close-btn');
+    const atticDaysEl = document.getElementById('attic-days');
 
     let toastTimer = null;
 
@@ -1094,6 +1118,16 @@
       const now = new Date();
       if (now.getMonth() === 11) return now.getDate();
       return -1;
+    }
+
+    function updateChristmasCountdown() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const christmas = new Date(year, 11, 25);
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const startToday = new Date(year, now.getMonth(), now.getDate());
+      const daysLeft = Math.max(0, Math.round((christmas - startToday) / msPerDay));
+      atticDaysEl.textContent = daysLeft === 1 ? "1 Day" : `${daysLeft} Days`;
     }
 
     function showToast(text) {
@@ -1513,7 +1547,7 @@
 
     function buildChristmasLights() {
       const wire = document.getElementById('lights-wire');
-      const count = Math.floor(window.innerWidth / 48);
+      const count = Math.max(6, Math.floor(window.innerWidth / 44));
       wire.innerHTML = '';
       for (let i = 0; i < count; i++) {
         const bulb = document.createElement('div');
@@ -1521,22 +1555,49 @@
         wire.appendChild(bulb);
       }
 
+      const svg = document.getElementById('tangled-lights-svg');
+      const wiresGroup = document.getElementById('tangled-wires');
       const bulbsGroup = document.getElementById('tangled-bulbs');
-      if (!bulbsGroup) return;
+      const houseBody = document.getElementById('house-body');
+      if (!svg || !wiresGroup || !bulbsGroup || !houseBody) return;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      wiresGroup.innerHTML = '';
       bulbsGroup.innerHTML = '';
 
+      const rect = houseBody.getBoundingClientRect();
+      const leftEdge = Math.max(18, rect.left);
+      const rightEdge = Math.min(w - 18, rect.right);
+      const isCompact = w < 640;
+      const bulbRadius = isCompact ? 3.8 : 5.5;
       const palette = ['#ff6b5b', '#ffcf56', '#9ad152', '#ffd98e'];
-      const strands = [
-        [0, 185, 165, 255, 360, 220],
-        [0, 375, 180, 475, 360, 405],
-        [0, 585, 150, 515, 360, 610],
-        [1440, 195, 1275, 270, 1080, 225],
-        [1440, 390, 1255, 495, 1080, 415],
-        [1440, 595, 1295, 520, 1080, 615]
+
+      const anchorsY = [
+        Math.max(95, rect.top + rect.height * 0.16),
+        rect.top + rect.height * 0.48,
+        Math.min(h - 48, rect.top + rect.height * 0.82)
       ];
 
+      const strands = [];
+      anchorsY.forEach((targetY, idx) => {
+        const startY = Math.max(70, targetY + (idx === 1 ? 65 : -42));
+        const ctrlXLeft = leftEdge * 0.48;
+        const ctrlYLeft = (startY + targetY) * 0.5 + (idx % 2 === 0 ? 28 : -22);
+        strands.push([0, startY, ctrlXLeft, ctrlYLeft, leftEdge, targetY]);
+
+        const ctrlXRight = rightEdge + (w - rightEdge) * 0.52;
+        const ctrlYRight = (startY + targetY) * 0.5 + (idx % 2 === 0 ? 24 : -26);
+        strands.push([w, startY, ctrlXRight, ctrlYRight, rightEdge, targetY]);
+      });
+
       strands.forEach(([x0, y0, cx, cy, x1, y1], sIdx) => {
-        const steps = 7;
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+        wiresGroup.appendChild(path);
+
+        const steps = isCompact ? 5 : 7;
         for (let i = 1; i < steps; i++) {
           const t = i / steps;
           const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
@@ -1545,9 +1606,9 @@
           const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
           circle.setAttribute('cx', x.toFixed(1));
           circle.setAttribute('cy', y.toFixed(1));
-          circle.setAttribute('r', '5.5');
+          circle.setAttribute('r', String(bulbRadius));
           circle.setAttribute('fill', color);
-          circle.setAttribute('opacity', '0.88');
+          circle.setAttribute('opacity', '0.92');
           bulbsGroup.appendChild(circle);
         }
       });
@@ -1593,9 +1654,11 @@
       draw();
     }
 
+    updateChristmasCountdown();
     buildChristmasLights();
     startSnowfall();
     renderCalendar();
+    requestAnimationFrame(buildChristmasLights);
   </script>
 </body>
 </html>
