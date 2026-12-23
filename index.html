@@ -55,6 +55,19 @@
       z-index: 2;
     }
 
+    /* Snowy Hill Backdrop */
+    .winter-backdrop-svg {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 40vh;
+      min-height: 210px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     /* Tangled Side Christmas Lights Connecting Calendar to Edges */
     .tangled-lights-svg {
       position: fixed;
@@ -195,67 +208,43 @@
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(255, 222, 173, 0.015) 0px,
-          rgba(255, 222, 173, 0.015) 4px,
-          rgba(34, 17, 7, 0.03) 4px,
-          rgba(34, 17, 7, 0.03) 12px
+          rgba(255, 222, 173, 0.012) 0px,
+          rgba(255, 222, 173, 0.012) 4px,
+          rgba(34, 17, 7, 0.025) 4px,
+          rgba(34, 17, 7, 0.025) 12px
         ),
         linear-gradient(180deg, rgba(154, 99, 54, 0.88) 0%, rgba(125, 77, 39, 0.9) 55%, rgba(99, 59, 29, 0.92) 100%);
       border-left: 10px solid var(--wood-edge);
       border-right: 10px solid var(--wood-edge);
       border-bottom: 14px solid var(--wood-shadow);
       border-radius: 0 0 12px 12px;
-      padding: 16px 24px 28px;
+      padding: 24px 24px 32px;
       position: relative;
       box-shadow: inset 0 2px 8px rgba(255, 225, 175, 0.2);
     }
 
-    /* Decorative Light Trim Running Along Outer Frame (Never Over Drawers) */
+    /* Long Pine Garlands on Top & Bottom Frame (Never Over Drawers) */
     .frame-garland {
       position: absolute;
+      left: 12px;
+      right: 12px;
+      height: 18px;
       pointer-events: none;
-      display: flex;
-      justify-content: space-evenly;
-      align-items: center;
       z-index: 2;
+      background-repeat: repeat-x;
+      background-position: center;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
     .frame-garland.top-trim {
-      top: 5px;
-      left: 14px;
-      right: 14px;
-      height: 10px;
+      top: 4px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cpath d='M0 10 Q24 3 48 10 T96 10' fill='none' stroke='%23294d2b' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='14' cy='8' rx='7' ry='3.5' transform='rotate(-22 14 8)' fill='%233d733f'/%3E%3Cellipse cx='32' cy='9' rx='7' ry='3.5' transform='rotate(24 32 9)' fill='%234f8c4f'/%3E%3Cellipse cx='60' cy='8' rx='7' ry='3.5' transform='rotate(-20 60 8)' fill='%233d733f'/%3E%3Cellipse cx='80' cy='10' rx='7' ry='3.5' transform='rotate(22 80 10)' fill='%234f8c4f'/%3E%3Ccircle cx='23' cy='11' r='2.4' fill='%23e0483e'/%3E%3Ccircle cx='71' cy='7' r='2.4' fill='%23e0483e'/%3E%3Ccircle cx='48' cy='10' r='2.6' fill='%23ffd36b'/%3E%3C/svg%3E");
     }
 
     .frame-garland.bottom-trim {
-      bottom: 7px;
-      left: 14px;
-      right: 14px;
-      height: 10px;
+      bottom: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cpath d='M0 9 Q24 16 48 9 T96 9' fill='none' stroke='%23294d2b' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='16' cy='11' rx='7' ry='3.5' transform='rotate(20 16 11)' fill='%233d733f'/%3E%3Cellipse cx='36' cy='9' rx='7' ry='3.5' transform='rotate(-24 36 9)' fill='%234f8c4f'/%3E%3Cellipse cx='64' cy='11' rx='7' ry='3.5' transform='rotate(22 64 11)' fill='%233d733f'/%3E%3Cellipse cx='84' cy='8' rx='7' ry='3.5' transform='rotate(-20 84 8)' fill='%234f8c4f'/%3E%3Ccircle cx='26' cy='7' r='2.4' fill='%23e0483e'/%3E%3Ccircle cx='74' cy='12' r='2.4' fill='%23e0483e'/%3E%3Ccircle cx='48' cy='9' r='2.6' fill='%23ffd36b'/%3E%3C/svg%3E");
     }
-
-    .frame-garland.left-trim,
-    .frame-garland.right-trim {
-      top: 54px;
-      bottom: 24px;
-      width: 10px;
-      flex-direction: column;
-    }
-
-    .frame-garland.left-trim { left: 4px; }
-    .frame-garland.right-trim { right: 4px; }
-
-    .trim-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffcf56;
-      box-shadow: 0 0 7px rgba(255, 207, 86, 0.95);
-      opacity: 0.9;
-    }
-
-    .trim-dot:nth-child(3n+1) { background: #ff6b5b; box-shadow: 0 0 7px rgba(255, 107, 91, 0.9); }
-    .trim-dot:nth-child(3n+2) { background: #9ad152; box-shadow: 0 0 7px rgba(154, 209, 82, 0.9); }
 
     /* Laser-cut mortise slots on the sides */
     .house-body::before,
@@ -305,22 +294,14 @@
         gap: 8px;
       }
       .house-body {
-        padding: 14px 16px 24px;
+        padding: 22px 14px 30px;
       }
     }
 
-    /* Individual Wooden Drawer Box (Default / Opened Dark Wood) */
+    /* Individual Wooden Drawer Box */
     .drawer {
       aspect-ratio: 1 / 1.04;
-      background:
-        repeating-linear-gradient(
-          95deg,
-          rgba(255, 214, 158, 0.01) 0px,
-          rgba(255, 214, 158, 0.01) 5px,
-          rgba(0, 0, 0, 0.04) 5px,
-          rgba(0, 0, 0, 0.04) 13px
-        ),
-        linear-gradient(145deg, rgba(89, 53, 26, 0.92) 0%, rgba(61, 34, 16, 0.95) 100%);
+      background: linear-gradient(145deg, rgba(89, 53, 26, 0.92) 0%, rgba(61, 34, 16, 0.95) 100%);
       border: 1.5px solid #2e180a;
       border-bottom: 4px solid #221107;
       border-radius: 5px;
@@ -370,18 +351,11 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
     }
 
-    /* Already-Opened Past Days (1–17): Dark Brown Wood */
+    /* Already-Opened Past Days (1–17): Flat Dark Brown, No Wood Texture */
     .drawer.opened-dark {
-      background:
-        repeating-linear-gradient(
-          95deg,
-          rgba(255, 214, 158, 0.01) 0px,
-          rgba(255, 214, 158, 0.01) 5px,
-          rgba(0, 0, 0, 0.05) 5px,
-          rgba(0, 0, 0, 0.05) 13px
-        ),
-        linear-gradient(155deg, rgba(75, 43, 21, 0.94) 0%, rgba(47, 25, 11, 0.96) 100%);
-      border-color: #261308;
+      background: #331c0d;
+      border-color: #241207;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
       opacity: 0.96;
     }
 
@@ -951,6 +925,12 @@
     <g id="tangled-bulbs"></g>
   </svg>
 
+  <!-- Snowy Hill Backdrop -->
+  <svg class="winter-backdrop-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0 230 Q 340 120 720 205 T 1440 175 L 1440 420 L 0 420 Z" fill="#efe9df" opacity="0.22" />
+    <path d="M 0 295 Q 420 215 860 280 T 1440 245 L 1440 420 L 0 420 Z" fill="#fffaf0" opacity="0.28" />
+  </svg>
+
   <!-- Top String of Twinkling Christmas Lights -->
   <div class="lights-wire" id="lights-wire"></div>
 
@@ -1012,25 +992,9 @@
 
       <!-- Main Wooden House Body -->
       <div class="house-body" id="house-body">
-        <!-- Decorative Light Trim Running Along Borders (Never Over Drawers) -->
-        <div class="frame-garland top-trim" aria-hidden="true">
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-          <span class="trim-dot"></span><span class="trim-dot"></span>
-        </div>
-        <div class="frame-garland bottom-trim" aria-hidden="true">
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-          <span class="trim-dot"></span><span class="trim-dot"></span>
-        </div>
-        <div class="frame-garland left-trim" aria-hidden="true">
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-        </div>
-        <div class="frame-garland right-trim" aria-hidden="true">
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-          <span class="trim-dot"></span><span class="trim-dot"></span><span class="trim-dot"></span>
-        </div>
+        <!-- Long Christmas Garlands Along Top & Bottom Frame (Never Over Drawers) -->
+        <div class="frame-garland top-trim" aria-hidden="true"></div>
+        <div class="frame-garland bottom-trim" aria-hidden="true"></div>
 
         <h1 class="calendar-title">Merry Christmas Shaynee 🦧💛</h1>
 
